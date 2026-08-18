@@ -1,0 +1,41 @@
+import pandas as pd
+import os
+import joblib
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Load processed dataset
+input_path = "../data/processed/processed_house_price.csv"
+
+df = pd.read_csv(input_path)
+
+print("Processed dataset loaded successfully!")
+print(df.head())
+
+# Separate features and target
+X = df.drop("Price", axis=1)
+y = df["Price"]
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create Linear Regression model
+model = LinearRegression()
+
+# Train model
+model.fit(X_train, y_train)
+
+print("\nModel training completed successfully!")
+
+# Create models folder
+os.makedirs("../models", exist_ok=True)
+
+# Save trained model
+model_path = "../models/house_price_model.pkl"
+joblib.dump(model, model_path)
+
+print("Model saved successfully at:")
+print(model_path)
